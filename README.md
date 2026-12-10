@@ -1,2 +1,27 @@
-# RMSherlock: A genome foundation model-based framework for RNA modification prediction across species and biological conditions, with an integrated natural-language agent for interactive analysis and downstream applications.
-##Overview
+# RMSherlock
+RMSherlock is a genome foundation model-based framework for RNA modification prediction across species and biological conditions, with an integrated natural-language agent for interactive analysis and downstream applications.
+## Overview
+We propose RMSherlock, a genome foundation model-based framework for RNA modification prediction across species and biological conditions. By integrating sequence features, species-specific preferences, and dynamic biological contexts, RMSherlock achieves zero-shot cross-species generalization and condition-specific RNA modification prediction. Powered by the Evo foundation model and LoRA fine-tuning, it provides high-resolution modification landscape predictions. Moreover, RMSherlock features an integrated natural-language Agent for interactive analysis and unlocks powerful downstream applications, ranging from RNA structural correlation to codon optimization for mRNA therapeutics.
+![overview](https://github.com/dongzq392/RMSherlock/blob/main/img/overview.png)
+## Installation
+RMSherlock works with Python 3.12. Based on empirical testing, the libraries with strict version requirements are peft and transformers, and their corresponding versions are as follows:
+```
+pip install peft==0.18.1 transformers==4.55.2
+```
+##  Model Weights Preparation
+Our code relies on the pretrained evo-1-131k-base model. When you run Evo('evo-1-131k-base'), the evo library will automatically download the model from Hugging Face and cache it in ~/.cache/huggingface/hub/.
+### ⚠️ Important for Network Issues:
+If you are located in a region with slow access to Hugging Face, the automatic download might fail (e.g., HTTP 429 Too Many Requests or Timeout). We highly recommend downloading the model manually first:
+### Option A (Recommended): Download via Hugging Face CLI
+```
+hf download togethercomputer/evo-1-131k-base --local-dir ./evo-1-131k-base
+```
+### Option B: Use local absolute path
+After downloading, you can modify the model loading path in our code to point to your local directory:
+```
+# Change this in the code
+evo_model = Evo('evo-1-131k-base') 
+# To this:
+evo_model = Evo('/your/path/to/evo-1-131k-base')
+```
+## Get Started
