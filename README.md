@@ -8,6 +8,11 @@ RMSherlock works with Python 3.12. Based on empirical testing, the libraries wit
 ```
 pip install peft==0.18.1 transformers==4.55.2
 ```
+This project relies on **flash-attn**, but the default PyPI version may fail to compile for newer PyTorch versions. We provide a pre-compiled wheel for PyTorch 2.8 + CUDA 12.8 + Python 3.12.
+Download flash_attn-2.7.4+cu128torch2.8-cp312-cp312-linux_x86_64.whl from this repository and install it:
+```
+pip install ./flash_attn-2.7.4+cu128torch2.8-cp312-cp312-linux_x86_64.whl
+```
 ##  Model Weights Preparation
 Our code relies on the pretrained evo-1-131k-base model. When you run Evo('evo-1-131k-base'), the evo library will automatically download the model from Hugging Face and cache it in ~/.cache/huggingface/hub/.
 ### ⚠️ Important for Network Issues:
