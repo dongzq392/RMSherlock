@@ -211,7 +211,7 @@ def main():
     MODEL.mkdir(exist_ok=True)
 
 #Due to the high cost of training time and the high degree of fit in the first round of training, the performance improvement in the second round of training is minimal.
-#Considering these factors, this work only conducts 2 epochs of training. When performing the second round of training, uncomment the following code.
+#Considering these factors, this work only conducts 2 epochs of training.
 
     for epoch in range(1, 3):
         # The original notebook starts a fresh optimizer for each training round.
