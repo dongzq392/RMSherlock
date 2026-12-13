@@ -12,7 +12,7 @@ from peft import LoraConfig, TaskType
 from evo_lora import get_peft_model_custom
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data" / "pan_species_m6A"
+DATA = ROOT / "data" / "pan_species_m6A.txt"
 MODEL = ROOT / "model"
 
 
@@ -189,41 +189,111 @@ def report(name, result):
     print(f"{name}: Loss={loss:.4f}, Accuracy={acc:.4f}, TP={tp}, TN={tn}, FP={fp}, FN={fn}, AUC={roc_auc_score(labels, probs):.4f}")
 
 
+def save_lightweight_checkpoint(model, save_path):
+    """Save only LoRA and prediction head parameters."""
+
+    lightweight_state_dict = {
+        name: param.detach().cpu().clone()
+        for name, param in model.state_dict().items()
+        if "lora_A" in name
+        or "lora_B" in name
+        or name.startswith("header.")
+    }
+
+    # Ensure that all trainable parameters are retained.
+    missing_params = [
+        name
+        for name, param in model.named_parameters()
+        if param.requires_grad
+        and name not in lightweight_state_dict
+    ]
+
+    if missing_params:
+        raise RuntimeError(
+            f"Missing trainable parameters: {missing_params}"
+        )
+
+    torch.save(lightweight_state_dict, save_path)
+
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--device", default="cuda:0")
-    parser.add_argument("--data", type=Path, default=DATA / "multi_species_m6A.txt")
+    parser.add_argument(
+        "--data",
+        type=Path,
+        default=DATA / "multi_species_m6A.txt"
+    )
     parser.add_argument("--seed", type=int, default=None)
     args = parser.parse_args()
+
     if not args.data.is_file():
-        raise FileNotFoundError(f"Extract multi_species_m6A.7z first: {args.data}")
+        raise FileNotFoundError(
+            f"Training data not found: {args.data}"
+        )
+
     if args.seed is not None:
         torch.manual_seed(args.seed)
+
     device = args.device
     full_model = EvoWithHeader(device).to(device)
-    dataset = load_dataset(args.data, full_model.tokenizer, device)
+
+    dataset = load_dataset(
+        args.data,
+        full_model.tokenizer,
+        device
+    )
+
     train_size = int(0.9 * len(dataset))
-    train_data, val_data = random_split(dataset, [train_size, len(dataset) - train_size])
-    train_loader = DataLoader(train_data, batch_size=1, shuffle=True)
-    val_loader = DataLoader(val_data, batch_size=1, shuffle=False)
+
+    train_data, val_data = random_split(
+        dataset,
+        [train_size, len(dataset) - train_size]
+    )
+
+    train_loader = DataLoader(
+        train_data, batch_size=1, shuffle=True
+    )
+
+    val_loader = DataLoader(
+        val_data, batch_size=1, shuffle=False
+    )
+
     criterion = nn.BCEWithLogitsLoss()
-    MODEL.mkdir(exist_ok=True)
+
+    MODEL.mkdir(parents=True, exist_ok=True)
 
 #Due to the high cost of training time and the high degree of fit in the first round of training, the performance improvement in the second round of training is minimal.
 #Considering these factors, this work only conducts 2 epochs of training.
-
     for epoch in range(1, 3):
-        # The original notebook starts a fresh optimizer for each training round.
-        optimizer = AdamW(full_model.parameters(), lr=1e-4, weight_decay=0.01)
-        train_result = train_epoch(full_model, train_loader, criterion, optimizer, device, slice(0, 512))
+
+        # Initialize a fresh optimizer for each epoch.
+        optimizer = AdamW(
+            full_model.parameters(),
+            lr=1e-4,
+            weight_decay=0.01
+        )
+
+        train_result = train_epoch(
+            full_model, train_loader, criterion,
+            optimizer, device, slice(0, 512)
+        )
+
         report(f"Epoch {epoch} training", train_result)
-        report(f"Epoch {epoch} validation", evaluate_epoch(full_model, val_loader, criterion, device, slice(0, 512)))
-        state = {k: v.detach().cpu().clone() for k, v in full_model.state_dict().items()
-                 if "lora_A" in k or "lora_B" in k or k.startswith("header.")}
-        torch.save(state, MODEL / f"pan_species_m6A_epoch{epoch}.pth")
-    # Keep the published checkpoint intact.
-    torch.save(state, MODEL / "pan_species_m6A_retrained.pth")
+
+        val_result = evaluate_epoch(
+            full_model, val_loader, criterion,
+            device, slice(0, 512)
+        )
+
+        report(f"Epoch {epoch} validation", val_result)
+
+    # Save only the final lightweight checkpoint.
+    save_lightweight_checkpoint(
+        full_model,
+        MODEL / "pan_species_m6A.pth"
+    )
+
 
 if __name__ == "__main__":
     main()
