@@ -228,8 +228,9 @@ def main():
     optimizer = AdamW(model.parameters(), lr=args.learning_rate, weight_decay=0.01)
     history = []
 
-    # Two continuous training epochs; save only one final lightweight checkpoint.
-    for epoch in range(1, args.epochs + 1):
+    #Due to the high cost of training time and the high degree of fit in the first round of training, the performance improvement in the second round of training is minimal.
+    #Considering these factors, this work only conducts 2 epochs of training.
+    for epoch in range(1, 3):
         print(f"\nEpoch {epoch}/{args.epochs}")
         train_metrics = run_epoch(
             model, train_loader, criterion, device,
