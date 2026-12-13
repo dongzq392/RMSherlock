@@ -18,7 +18,7 @@ from evo_lora import get_peft_model_custom
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data" / "human_m6A"
-TRAIN_FILE = DATA_DIR / "train.csv.zst"
+TRAIN_FILE = DATA_DIR / "train.csv"
 VAL_FILE = DATA_DIR / "val.csv"
 OUTPUT_DIR = ROOT / "outputs"
 CHECKPOINT_PATH = OUTPUT_DIR / "human_m6A_lora_head.pth"
