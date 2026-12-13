@@ -17,7 +17,7 @@ from evo_lora import get_peft_model_custom
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data" / "human_m6A"
 TEST_FILE = DATA_DIR / "test.csv"
-CHECKPOINT_PATH = ROOT / "outputs" / "human_m6A_lora_head.pth"
+CHECKPOINT_PATH = ROOT / "outputs" / "human_m6A.pth"
 RESULT_PATH = ROOT / "outputs" / "human_m6A_test_results.json"
 
 EXPECTED_SEQUENCE_LENGTH = 2001
