@@ -256,7 +256,7 @@ def save_lightweight_checkpoint(model, save_path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--device", default="cuda:0")
-    parser.add_argument("--train-data", type=Path, default=DATA / "train.csv.zst")
+    parser.add_argument("--train-data", type=Path, default=DATA / "train.csv")
     parser.add_argument("--val-data", type=Path, default=DATA / "val.csv")
     args = parser.parse_args()
 
