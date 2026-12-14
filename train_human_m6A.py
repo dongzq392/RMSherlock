@@ -272,6 +272,8 @@ def main():
     criterion = nn.BCEWithLogitsLoss()
     MODEL.mkdir(parents=True, exist_ok=True)
 
+    #Due to the high cost of training time and the high degree of fit in the first round of training, the performance improvement in the second round of training is minimal.
+    #Considering these factors, this work only conducts 2 epochs of training.
     for epoch in range(1, 3):
         optimizer = AdamW(
             full_model.parameters(),
