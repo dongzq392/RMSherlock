@@ -273,7 +273,6 @@ def main():
     MODEL.mkdir(parents=True, exist_ok=True)
 
     for epoch in range(1, 3):
-        # Match the pan-species training protocol: initialize a fresh optimizer each epoch.
         optimizer = AdamW(
             full_model.parameters(),
             lr=1e-4,
