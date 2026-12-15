@@ -12,7 +12,7 @@ from peft import LoraConfig, TaskType
 from evo_lora import get_peft_model_custom
 
 ROOT = Path(__file__).resolve().parent
-DATA = ROOT / "data" / "pan_species_m6A.txt"
+DATA = ROOT / "data" / "pan_species_m6A"
 MODEL = ROOT / "model"
 
 
