@@ -3,7 +3,7 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
-from train_pan_species_m6A import EvoWithHeader, load_dataset, evaluate_epoch, report, DATA, MODEL
+from train_pan_species_ψ import EvoWithHeader, load_dataset, evaluate_epoch, report, DATA, MODEL
 
 
 def main():
