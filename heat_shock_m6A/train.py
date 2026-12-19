@@ -254,7 +254,7 @@ def load_lightweight_checkpoint(model, path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--device", default="cuda:0")
-    parser.add_argument("--train-data", type=Path, default=DATA / "train_split.csv.zst")
+    parser.add_argument("--train-data", type=Path, default=DATA / "train_split.csv")
     parser.add_argument("--validation-data", type=Path, default=DATA / "validation_split.csv")
     parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
     parser.add_argument("--epochs", type=int, default=1)
