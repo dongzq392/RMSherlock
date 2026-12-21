@@ -23,7 +23,7 @@ from evo_lora import get_peft_model_custom
 
 DATA = ROOT / "data" / "heat_shock_m6A"
 MODEL = ROOT / "model"
-CHECKPOINT = MODEL / "heat_shock_m6A.pth"
+CHECKPOINT = MODEL / "heat_shock_m6A.pt"
 
 SEQUENCE_LENGTH = 2001
 CENTER_INDEX = 1000
