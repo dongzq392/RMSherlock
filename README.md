@@ -37,5 +37,5 @@ Here are the links to the downstream tasks and tutorials mentioned in our articl
   | RNA modification–RBP co-localization          | [RNA_modification_RBP_colocalization.ipynb](https://github.com/dongzq392/RMSherlock/blob/main/downstream_tasks/RNA_modification_RBP_colocalization.ipynb)                 |
   | RNA modification–structure association             | [RNA_modification_structure_association.ipynb](https://github.com/dongzq392/RMSherlock/blob/main/downstream_tasks/RNA_modification_structure_association.ipynb)                       |
   | SARS-Cov-2 spike codon optimization | [Spike_codon_optimization.ipynb](https://github.com/dongzq392/RMSherlock/blob/main/downstream_tasks/Spike_codon_optimization.ipynb) |
-  | TP53 codon optimization     | [TP53_codon_optimization.ipynb](https://github.com/coffee19850519/scPEFT/blob/main/tutorial_peft/Tutorial_MarkerGeneDetection.ipynb)         |
+  | TP53 codon optimization     | [TP53_codon_optimization.ipynb](https://github.com/dongzq392/RMSherlock/blob/main/downstream_tasks/TP53_codon_optimization.ipynb)         |
   | Evolutionary conservation of m6A  | [evolutionary_conservation.ipynb](https://github.com/coffee19850519/scPEFT/blob/main/tutorial_peft/Tutorial_identification_scFoundation.ipynb)               |
