@@ -33,7 +33,7 @@ evo_model = Evo('/your/path/to/evo-1-131k-base')
 Here are the links to the downstream tasks and tutorials mentioned in our article.
   | Downstream task           | Link                                                                                                                                           |
   |:-------------------------- |:--------------------------|
-  | Compare experimentally validated HCV m6A regions with predicted modification profiles  | [HCV_m6A.ipynb](https://github.com/coffee19850519/scPEFT/blob/main/tutorial_peft/Tutorial_Identification.ipynb)                |
+  | Compare experimentally validated HCV m6A regions with predicted modification profiles  | [HCV_m6A.ipynb](https://github.com/dongzq392/RMSherlock/blob/main/downstream_tasks/HCV_m6A.ipynb)                |
   | RNA modification–RBP co-localization          | [RNA_modification_RBP_colocalization.ipynb](https://github.com/coffee19850519/scPEFT/blob/main/tutorial_peft/Tutorial_BatchCorrection.ipynb)                 |
   | RNA modification–structure association             | [RNA_modification_structure_association.ipynb](https://github.com/coffee19850519/scPEFT/blob/main/tutorial_peft/Tutorial_Perturbation.ipynb)                       |
   | SARS-Cov-2 spike codon optimization | [Spike_codon_optimization.ipynb](https://github.com/coffee19850519/scPEFT/blob/main/tutorial_peft/Tutorial_CellPopulationDiscovery.ipynb) |
